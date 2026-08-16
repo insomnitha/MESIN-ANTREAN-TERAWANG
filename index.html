@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔮 Mesin Antrean Terawangan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#74279a,#16091d 55%,#080309);color:#fff;font-family:Arial,sans-serif;padding:12px}.app{max-width:560px;margin:auto}.head{text-align:center;padding:8px}.logo{font-size:50px}.head h1{margin:2px 0;font-size:25px}.sub{color:#cbb8d4;font-size:12px}.status{margin:10px 0;padding:10px;border-radius:14px;text-align:center;background:#2b1835}.status.live{background:#153b28}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d33;margin-right:6px}.live .dot{background:#32dc78}.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:15px;margin-bottom:12px}.title{font-weight:800;margin-bottom:10px}input{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}button{border:0;border-radius:12px;padding:13px;font-weight:800;color:#fff;background:#43254e}button:active{transform:scale(.97)}.primary{width:100%;background:linear-gradient(135deg,#a640d4,#e34baa);margin-top:8px}.vip{width:100%;background:linear-gradient(135deg,#d89a25,#ffd667);color:#281700;margin-top:7px}.queue{max-height:430px;overflow:auto}.row{display:flex;align-items:center;gap:8px;padding:10px;border-radius:13px;background:rgba(255,255,255,.06);margin-bottom:7px}.n{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#6d3885;font-weight:800}.who{flex:1;font-size:14px}.who small{color:#bca8c4}.tag{font-size:9px;padding:5px 7px;border-radius:8px;background:#65406e}.tag.vip{background:#e5b345;color:#251700}.del{padding:7px;background:#713047}.current{text-align:center;padding:12px}.current .name{font-size:24px;font-weight:800}.lane{color:#d9a8f1;margin-top:5px}.scan{font-size:55px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.result{display:none}.tarot{padding:18px;text-align:center;border-radius:16px;background:linear-gradient(145deg,#fff0bd,#c79a51);color:#35192c;margin:10px 0}.tarot .icon{font-size:52px}.tarot b{font-size:18px}.interpret{padding:13px;border-radius:14px;background:rgba(255,255,255,.06);line-height:1.55;margin:8px 0;font-size:14px}.empty{text-align:center;color:#9e8ba7;padding:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{text-align:center;background:rgba(255,255,255,.06);padding:9px;border-radius:12px}.stat b{display:block;font-size:20px}.stat span{font-size:9px;color:#bba9c3}.flash{animation:flash .7s ease}@keyframes flash{50%{transform:scale(1.03);box-shadow:0 0 25px #d45bff}}.foot{font-size:10px;text-align:center;color:#8f7d98;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="head">
+  <div class="logo">🔮</div>
+  <h1>MESIN ANTREAN TERAWANGAN</h1>
+  <div class="sub">LIVE otomatis → Gift → Antrean → Terawangan</div>
+</div>
+
+<div id="status" class="status"><span class="dot"></span> Menghubungkan...</div>
+
+<div class="card">
+  <div class="title">📊 STATUS LIVE</div>
+  <div class="stats">
+    <div class="stat"><b id="total">0</b><span>ANTREAN</span></div>
+    <div class="stat"><b id="vip">0</b><span>PRIORITY</span></div>
+    <div class="stat"><b id="served">0</b><span>SELESAI</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="title">🔮 SEDANG DITERAWANG</div>
+  <div id="current" class="current"><div class="empty">Belum ada yang dipanggil.</div></div>
+</div>
+
+<div class="card">
+  <div class="title">📋 ANTREAN OTOMATIS</div>
+  <div id="queue" class="queue"><div class="empty">Menunggu gift...</div></div>
+  <button class="primary" onclick="nextPerson()">🔮 PANGGIL BERIKUTNYA</button>
+  <button style="width:100%;margin-top:7px;background:#542638" onclick="resetQueue()">🗑️ RESET ANTREAN</button>
+</div>
+
+<div id="result" class="card result"></div>
+
+<div class="foot">
+  🌹 Rose = Reguler · ⚡ 10+ = Fast Track · 🚀 30+ = Super Fast Track · 👑 Join Fan = Ordal<br>
+  Untuk hiburan/refleksi, bukan kepastian masa depan.
+</div>
+</div>
+
+<script>
+let state={queue:[],current:null,served:0,connected:false};
+
+const cards=[
+["The Fool","🃏","Ada energi awal baru. Jangan terlalu cepat memberi seluruh hati sebelum melihat konsistensi.","Jangan mulai chat mantan lagi cuma karena semesta katanya kasih tanda 😂"],
+["The Lovers","❤️","Ada chemistry dan pilihan hati yang kuat. Komunikasi yang jelas tetap penting.","Jodoh mungkin ada. Masalahnya kamu masih stalking mantan 😭"],
+["The Empress","👑","Energi kasih sayang, daya tarik, dan kreativitas sedang kuat.","Rezeki mendekat. Gorengan juga. Pilih dengan bijak 😂"],
+["The Hermit","🏮","Ada energi introspeksi. Jangan buru-buru menyimpulkan sesuatu dari diamnya seseorang.","Kamu bukan jomblo. Kamu sedang penelitian lapangan 😭"],
+["Wheel of Fortune","🎡","Situasi bisa berubah cepat. Sesuatu yang tadinya diam dapat bergerak.","Nasib sedang muter. Semoga bukan muter balik ke mantan 😂"],
+["The Star","⭐","Ada harapan dan proses penyembuhan. Perlahan kamu mulai lebih siap membuka bab baru.","Bintangmu bersinar. Tinggal dompetmu ikut menyala 😂"],
+["The Sun","☀️","Energi positif dan keterbukaan cukup kuat. Kerja keras mulai terlihat hasilnya.","Masa depan cerah. Dompet belum tentu 😂"],
+["The Devil","😈","Chemistry kuat, tetapi perhatikan ketergantungan, posesif, dan batas yang sehat.","Red flag terdeteksi. Tapi kamu bilang: gapapa, dia lucu 😭"],
+["The Tower","⚡","Sebuah kenyataan atau percakapan dapat mengubah cara pandangmu.","Semesta menyiapkan plot twist. Pegangan dulu 😂"],
+["The World","🌍","Sebuah siklus mencapai penyelesaian dan membuka bab yang lebih matang.","Arc kehidupan hampir tamat. DLC berikutnya: nikah 😂"]
+];
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(){
+  document.getElementById("total").textContent=state.queue.length;
+  document.getElementById("vip").textContent=state.queue.filter(x=>x.priority>=3).length;
+  document.getElementById("served").textContent=state.served;
+
+  const st=document.getElementById("status");
+  st.className="status"+(state.connected?" live":"");
+  st.innerHTML=`<span class="dot"></span>${state.connected?"LIVE TERHUBUNG":"LIVE BELUM TERHUBUNG"} ${state.creator?"· @"+esc(state.creator):""}`;
+
+  const q=document.getElementById("queue");
+  if(!state.queue.length){q.innerHTML='<div class="empty">Menunggu gift masuk... 🎁</div>'}
+  else{
+    q.innerHTML=state.queue.map((x,i)=>`
+      <div class="row" id="r-${esc(x.id)}">
+        <div class="n">${i+1}</div>
+        <div class="who"><b>${esc(x.username)}</b><br><small>${esc(x.reason)}</small></div>
+        <span class="tag ${x.priority>=3?"vip":""}">${esc(x.emoji)} ${esc(x.lane)}</span>
+        <button class="del" onclick="removeItem('${esc(x.id)}')">✕</button>
+      </div>`).join("");
+  }
+
+  const c=document.getElementById("current");
+  if(!state.current)c.innerHTML='<div class="empty">Belum ada yang dipanggil.</div>';
+  else c.innerHTML=`<div class="name">${esc(state.current.username)}</div><div class="lane">${esc(state.current.emoji)} ${esc(state.current.lane)}</div><div style="margin-top:8px;font-size:12px">${esc(state.current.reason)}</div>`;
+}
+
+function flash(item){
+  setTimeout(()=>{
+    const rows=document.querySelectorAll(".row");
+    if(rows[0]){rows[0].classList.add("flash");setTimeout(()=>rows[0]?.classList.remove("flash"),800)}
+  },20);
+}
+
+async function nextPerson(){
+  const r=await fetch("/api/next",{method:"POST"});
+  state=await r.json();
+  render();
+  if(state.current) showReading();
+}
+
+async function finish(){
+  await fetch("/api/finish",{method:"POST"});
+  state.current=null; render();
+}
+
+async function removeItem(id){
+  const r=await fetch("/api/remove",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});
+  state=await r.json(); render();
+}
+
+async function resetQueue(){
+  if(!confirm("Hapus semua antrean dan reset jumlah selesai?"))return;
+  const r=await fetch("/api/reset",{method:"POST"});
+  state=await r.json(); render();
+}
+
+function showReading(){
+  const box=document.getElementById("result");
+  box.style.display="block";
+  box.innerHTML=`<div style="text-align:center"><div class="scan">🔮</div><h2>SEDANG MENERAWANG...</h2><p>${esc(state.current.username)}</p><p>${esc(state.current.lane)}</p></div>`;
+  box.scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>showTarot(),1800);
+}
+
+function showTarot(){
+  const c=cards[Math.floor(Math.random()*cards.length)];
+  const cat=state.current?.lane||"";
+  const special=cat.includes("ORDAL")?"👑 Jalur Ordal aktif.":cat.includes("SUPER")?"🚀 Super Fast Track aktif.":cat.includes("FAST")?"⚡ Fast Track aktif.":"🌹 Jalur reguler.";
+  const box=document.getElementById("result");
+  box.innerHTML=`
+    <div style="text-align:center"><div style="font-size:38px">🔮</div><h2>HASIL TERAWANGAN</h2><div>${esc(state.current?.username||"")}</div></div>
+    <div class="tarot"><div class="icon">${c[1]}</div><b>${c[0]}</b><div style="margin-top:6px">${special}</div></div>
+    <div class="interpret"><b>🔮 Interpretasi</b><br><br>${c[2]}</div>
+    <div class="interpret"><b>😂 PESAN SEMESTA</b><br><br>${c[3]}</div>
+    <button class="primary" onclick="finish()">⏭️ SELESAI — LANJUT</button>`;
+}
+
+const es=new EventSource("/events");
+es.addEventListener("state",e=>{state=JSON.parse(e.data);render()});
+es.addEventListener("queue",e=>{state=JSON.parse(e.data);render();flash(state.lastEvent?.item)});
+es.onerror=()=>{state.connected=false;render()};
+
+fetch("/api/state").then(r=>r.json()).then(s=>{state=s;render()});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mesin-antrean-terawangan
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    envVars:
+      - key: TIKTOOL_API_KEY
+        sync: false
+      - key: TIKTOK_USERNAME
+        sync: false
+      - key: FAST_TRACK_DIAMONDS
+        value: "10"
+      - key: SUPER_FAST_DIAMONDS
+        value: "30"
+      - key: ROSE_NAME
+        value: "Rose"
